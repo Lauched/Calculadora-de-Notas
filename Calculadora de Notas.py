@@ -3,9 +3,10 @@
 ALUNO = input("DIGITE O NOME DO ALUNO:\n")
 RA = input("DIGITE O RA DO ALUNO:\n")
 
+
 print("\nETAPAS DE ENSINO")
 print("1 - Ensino Fundamental")
-print("2 - Ensino Médio")
+print("2 - Ensino Médio") 
 
 SERIE_ESCOLAR = input("DIGITE A ETAPA DE ENSINO: ")
 
@@ -17,10 +18,18 @@ while SERIE_ESCOLAR != "1" and SERIE_ESCOLAR != "2":
 
 if SERIE_ESCOLAR == "1":
     ETAPA_ENSINO = "Ensino Fundamental"
+    LIMITE_SERIE = 9
 else:
     ETAPA_ENSINO = "Ensino Médio"
+    LIMITE_SERIE = 3
 
-SERIE = input("DIGITE A SÉRIE DO ALUNO:\n")
+SERIES_VALIDAS = [str(numero) for numero in range(1, LIMITE_SERIE + 1)]
+SERIE = input(f"DIGITE A SÉRIE DO ALUNO (1 A {LIMITE_SERIE}):\n").strip()
+
+while SERIE not in SERIES_VALIDAS:
+    print(f"SÉRIE INVÁLIDA! DIGITE UM NÚMERO ENTRE 1 E {LIMITE_SERIE}.")
+    SERIE = input("DIGITE A SÉRIE DO ALUNO NOVAMENTE:\n").strip()
+
 
 # MATÉRIAS ESCOLARES
 
@@ -55,46 +64,28 @@ while MATERIA < 1 or MATERIA > len(MATERIAS):
 # PEGAR O NOME DA MATÉRIA
 MATERIA_ESCOLHIDA = MATERIAS[MATERIA - 1]
 
-# PRIMEIRA NOTA
+# LEITURA E VALIDAÇÃO DAS NOTAS
 
-NOTA01 = float(input("DIGITE A PRIMEIRA NOTA DO ALUNO:\n"))
+def ler_nota(mensagem):
+    while True:
+        texto = input(mensagem)
+        try:
+            nota = float(texto.replace(",", "."))
+        except ValueError:
+            print("NOTA INVÁLIDA! DIGITE UM NÚMERO ENTRE 0 E 10.")
+            continue
 
-while NOTA01 < 0 or NOTA01 > 10:
-    print("NOTA INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
-    NOTA01 = float(input("DIGITE A PRIMEIRA NOTA NOVAMENTE:\n"))
+        if 0 <= nota <= 10:
+            return nota
+
+        print("NOTA INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
 
 
-# SEGUNDA NOTA
-
-NOTA02 = float(input("DIGITE A SEGUNDA NOTA DO ALUNO:\n"))
-
-while NOTA02 < 0 or NOTA02 > 10:
-    print("NOTA INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
-    NOTA02 = float(input("DIGITE A SEGUNDA NOTA NOVAMENTE:\n"))
-
-# NOTA DE TRABALHO
-
-NOTA_TRABALHO = float(input("DIGITE A NOTA DE TRABALHO:\n"))
-
-while NOTA_TRABALHO < 0 or NOTA_TRABALHO > 10:
-    print("NOTA DE TRABALHO INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
-    NOTA_TRABALHO = float(input("DIGITE A NOTA DE TRABALHO NOVAMENTE:\n"))
-
-# NOTA DE ATIVIDADES
-
-NOTA_ATIVIDADES = float(input("DIGITE A NOTA DE ATIVIDADES:\n"))
-
-while NOTA_ATIVIDADES < 0 or NOTA_ATIVIDADES > 10:
-    print("NOTA DE ATIVIDADE INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
-    NOTA_ATIVIDADES = float(input("DIGITE A NOTA DE ATIVIDADES NOVAMENTE:\n"))
-
-# NOTA DE PARTICIPAÇÃO
-
-NOTA_PARTICIPACAO = float(input("DIGITE A NOTA DE PARTICIPAÇÃO:\n"))
-
-while NOTA_PARTICIPACAO < 0 or NOTA_PARTICIPACAO > 10:
-    print("NOTA DE PARTICIPAÇÃO INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
-    NOTA_PARTICIPACAO = float(input("DIGITE A NOTA DE PARTICIPAÇÃO NOVAMENTE:\n"))
+NOTA01 = ler_nota("DIGITE A PRIMEIRA NOTA DO ALUNO:\n")
+NOTA02 = ler_nota("DIGITE A SEGUNDA NOTA DO ALUNO:\n")
+NOTA_TRABALHO = ler_nota("DIGITE A NOTA DE TRABALHO:\n")
+NOTA_ATIVIDADES = ler_nota("DIGITE A NOTA DE ATIVIDADES:\n")
+NOTA_PARTICIPACAO = ler_nota("DIGITE A NOTA DE PARTICIPAÇÃO:\n")
 
 # RESULTADO
 RESULTADO = (NOTA01 + NOTA02 + NOTA_TRABALHO + NOTA_ATIVIDADES + NOTA_PARTICIPACAO) / 5
