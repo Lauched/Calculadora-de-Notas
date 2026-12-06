@@ -1,41 +1,95 @@
+
+# CALCULADORA DE NOTAS ESCOLARES
+
+print("+--------------------------------+")
+print("|     CALCULADORA DE NOTAS       |")
+print("+--------------------------------+")
+
+
+# FUNÇÃO PARA VALIDAR TEXTOS
+
+def ler_texto(mensagem):
+    while True:
+        texto = input(mensagem).strip()
+
+        if texto:
+            return texto
+
+        print("CAMPO INVÁLIDO! NÃO DEIXE EM BRANCO.")
+
+
+# FUNÇÃO PARA VALIDAR NÚMEROS INTEIROS
+
+def ler_inteiro(mensagem, minimo, maximo):
+    while True:
+        try:
+            numero = int(input(mensagem))
+
+            if minimo <= numero <= maximo:
+                return numero
+
+        except ValueError:
+            pass
+
+        print(f"VALOR INVÁLIDO! DIGITE UM NÚMERO ENTRE {minimo} E {maximo}.")
+
+
+# FUNÇÃO PARA VALIDAR NOTAS
+
+def ler_nota(mensagem):
+    while True:
+        try:
+            nota = float(input(mensagem).replace(",", "."))
+
+            if 0 <= nota <= 10:
+                return nota
+
+        except ValueError:
+            pass
+
+        print("NOTA INVÁLIDA! DIGITE UM NÚMERO ENTRE 0 E 10.")
+
+
 # IDENTIFICAÇÃO DO ALUNO
 
-ALUNO = input("DIGITE O NOME DO ALUNO:\n")
-RA = input("DIGITE O RA DO ALUNO:\n")
+aluno = ler_texto("DIGITE O NOME DO ALUNO: ")
+ra = ler_texto("DIGITE O RA DO ALUNO: ")
 
 
-print("\nETAPAS DE ENSINO")
+# ETAPAS DE ENSINO
+
+print("\n--- ETAPAS DE ENSINO ---")
 print("1 - Ensino Fundamental")
-print("2 - Ensino Médio") 
+print("2 - Ensino Médio")
 
-SERIE_ESCOLAR = input("DIGITE A ETAPA DE ENSINO: ")
+serie_escolar = ler_inteiro(
+    "DIGITE A ETAPA DE ENSINO: ", 1, 2
+)
 
-# REPETIR SE A ETAPA FOR INVÁLIDA
-
-while SERIE_ESCOLAR != "1" and SERIE_ESCOLAR != "2":
-    print("ETAPA INVÁLIDA! DIGITE NUMERO 1 OU NUMERO 2.")
-    SERIE_ESCOLAR = input("DIGITE A ETAPA DE ENSINO NOVAMENTE: ")
-
-if SERIE_ESCOLAR == "1":
-    ETAPA_ENSINO = "Ensino Fundamental"
-    LIMITE_SERIE = 9
+if serie_escolar == 1:
+    etapa_ensino = "Ensino Fundamental"
+    limite_serie = 9
 else:
-    ETAPA_ENSINO = "Ensino Médio"
-    LIMITE_SERIE = 3
+    etapa_ensino = "Ensino Médio"
+    limite_serie = 3
 
-SERIES_VALIDAS = [str(numero) for numero in range(1, LIMITE_SERIE + 1)]
-SERIE = input(f"DIGITE A SÉRIE DO ALUNO (1 A {LIMITE_SERIE}):\n").strip()
 
-while SERIE not in SERIES_VALIDAS:
-    print(f"SÉRIE INVÁLIDA! DIGITE UM NÚMERO ENTRE 1 E {LIMITE_SERIE}.")
-    SERIE = input("DIGITE A SÉRIE DO ALUNO NOVAMENTE:\n").strip()
+# ESCOLHA DA SÉRIE
+
+serie = ler_inteiro(
+    f"DIGITE A SÉRIE DO ALUNO (1 A {limite_serie}): ",
+    1,
+    limite_serie
+)
 
 
 # MATÉRIAS ESCOLARES
 
 MATERIAS = [
     "Língua Portuguesa",
+    "Matemática",
     "Literatura",
+    "Ciências",
     "Física",
     "Química",
     "Biologia",
@@ -48,60 +102,77 @@ MATERIAS = [
     "Arte"
 ]
 
-print("\nESCOLHA A MATÉRIA ESCOLAR")
+print("\n--- MATÉRIAS ESCOLARES ---")
 
 for numero, materia in enumerate(MATERIAS, 1):
     print(f"{numero} - {materia}")
 
-MATERIA = int(input("DIGITE O NÚMERO DA MATÉRIA DO ALUNO:\n"))
+materia = ler_inteiro(
+    "DIGITE O NÚMERO DA MATÉRIA: ",
+    1,
+    len(MATERIAS)
+)
 
-# REPETIR SE A MATÉRIA FOR INVÁLIDA
-
-while MATERIA < 1 or MATERIA > len(MATERIAS):
-    print("MATÉRIA INVÁLIDA! ESCOLHA UM NÚMERO ENTRE 1 E 12.")
-    MATERIA = int(input("DIGITE O NÚMERO DA MATÉRIA NOVAMENTE:\n"))
-
-# PEGAR O NOME DA MATÉRIA
-MATERIA_ESCOLHIDA = MATERIAS[MATERIA - 1]
-
-# LEITURA E VALIDAÇÃO DAS NOTAS
-
-def ler_nota(mensagem):
-    while True:
-        texto = input(mensagem)
-        try:
-            nota = float(texto.replace(",", "."))
-        except ValueError:
-            print("NOTA INVÁLIDA! DIGITE UM NÚMERO ENTRE 0 E 10.")
-            continue
-
-        if 0 <= nota <= 10:
-            return nota
-
-        print("NOTA INVÁLIDA! A NOTA DEVE ESTAR ENTRE 0 E 10.")
+materia_escolhida = MATERIAS[materia - 1]
 
 
-NOTA01 = ler_nota("DIGITE A PRIMEIRA NOTA DO ALUNO:\n")
-NOTA02 = ler_nota("DIGITE A SEGUNDA NOTA DO ALUNO:\n")
-NOTA_TRABALHO = ler_nota("DIGITE A NOTA DE TRABALHO:\n")
-NOTA_ATIVIDADES = ler_nota("DIGITE A NOTA DE ATIVIDADES:\n")
-NOTA_PARTICIPACAO = ler_nota("DIGITE A NOTA DE PARTICIPAÇÃO:\n")
+# LEITURA DAS NOTAS
 
-# RESULTADO
-RESULTADO = (NOTA01 + NOTA02 + NOTA_TRABALHO + NOTA_ATIVIDADES + NOTA_PARTICIPACAO) / 5
+print("\n--- NOTAS DO ALUNO ---")
+
+nota_01 = ler_nota("DIGITE A PRIMEIRA NOTA: ")
+nota_02 = ler_nota("DIGITE A SEGUNDA NOTA: ")
+nota_trabalho = ler_nota("DIGITE A NOTA DO TRABALHO: ")
+nota_atividades = ler_nota("DIGITE A NOTA DAS ATIVIDADES: ")
+nota_participacao = ler_nota("DIGITE A NOTA DE PARTICIPAÇÃO: ")
 
 
-# RESULTADO FINAL
-print("\n--- RESULTADO FINAL ---")
-print(f"ALUNO: {ALUNO}")
-print(f"RA: {RA}")
-print(f"SÉRIE: {SERIE}º DO {ETAPA_ENSINO}")
-print(f"MÉDIA: {RESULTADO:.2f}")
-if RESULTADO >= 6:
-    print(f"O ALUNO {ALUNO} FOI APROVADO!")
+# CÁLCULO DA MÉDIA
 
-elif RESULTADO >= 5:
-    print(f"O ALUNO {ALUNO} FICOU DE RECUPERAÇÃO!")
+notas = [
+    nota_01,
+    nota_02,
+    nota_trabalho,
+    nota_atividades,
+    nota_participacao
+]
+
+resultado = sum(notas) / len(notas)
+
+
+# SITUAÇÃO DO ALUNO
+
+if resultado >= 6:
+    situacao = "APROVADO"
+
+elif resultado >= 5:
+    situacao = "RECUPERAÇÃO"
 
 else:
-    print(f"O ALUNO {ALUNO} FOI REPROVADO!")
+    situacao = "REPROVADO"
+
+
+# BOLETIM ESCOLAR
+
+print("\n+--------------------------------+")
+print("|       BOLETIM ESCOLAR          |")
+print("+--------------------------------+")
+
+print(f"ALUNO: {aluno}")
+print(f"RA: {ra}")
+print(f"ENSINO: {etapa_ensino}")
+print(f"SÉRIE: {serie}º")
+print(f"MATÉRIA: {materia_escolhida}")
+
+print("\n--- DESEMPENHO ESCOLAR ---")
+
+print(f"PRIMEIRA NOTA: {nota_01:.2f}")
+print(f"SEGUNDA NOTA: {nota_02:.2f}")
+print(f"TRABALHO: {nota_trabalho:.2f}")
+print(f"ATIVIDADES: {nota_atividades:.2f}")
+print(f"PARTICIPAÇÃO: {nota_participacao:.2f}")
+
+print("----------------------------------")
+print(f"MÉDIA FINAL: {resultado:.2f}")
+print(f"SITUAÇÃO: {situacao}")
+print("----------------------------------")
